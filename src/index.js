@@ -22,9 +22,9 @@ function toolkit(rpcUrl) {
   return tk;
 }
 
-/** The bridge's version, which its git tags carry (v0.16.0). Hosts check it when they load. */
+/** The bridge's version, which its git tags carry (v0.16.0); the vienna line is never tagged. Hosts check it when they load. */
 export function version() {
-  return "0.16.0";
+  return "0.16.0-vienna";
 }
 
 /**

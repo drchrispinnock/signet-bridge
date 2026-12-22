@@ -1,7 +1,7 @@
 {
   "name": "signet-bridge",
   "private": true,
-  "version": "0.16.0",
+  "version": "0.16.0-vienna",
   "description": "The JavaScript bridge Signet wallets embed: octez.js, Octez Connect, WalletConnect, Ledger, TzEL and the rest, bundled into one script for a host-provided runtime.",
   "license": "MIT",
   "repository": {
