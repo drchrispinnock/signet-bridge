@@ -44,10 +44,13 @@ for (const files of [
 const dir = path.resolve(__dirname, '../src');
 const files = Object.fromEntries(fs.readdirSync(dir, {recursive: true}).map(f => f.split(path.sep).join('/')).filter(f => f.endsWith('.js')).map(f => [f, fs.readFileSync(path.join(dir, f), 'utf8')]));
 const actual = scan(files);
-const swift = fs.readFileSync(path.resolve(__dirname, '../../Signet/Services/TaquitoBridge.swift'), 'utf8');
-const declaration = swift.match(/static let signingCalls: Set<String> = \[([^\]]+)\]/);
-assert.ok(declaration, 'native signing policy must be found');
-const declared = [...declaration[1].matchAll(/"([^"]+)"/g)].map(m => m[1]).filter(n => n !== 'ledgerAppVersion').sort();
+// The native signing policy lives in src/signing-calls.json and the bundle exports it as
+// signingCalls(); every host checks its own list against that export. ledgerAppVersion is on the
+// list for its device lease alone, so it is not expected to reach a signer.
+const policy = JSON.parse(fs.readFileSync(path.join(dir, 'signing-calls.json'), 'utf8'));
+assert.ok(Array.isArray(policy) && policy.every(n => typeof n === 'string') && new Set(policy).size === policy.length, 'signing-calls.json must be a list of distinct names');
+assert.ok(policy.includes('ledgerAppVersion'), 'ledgerAppVersion keeps its device lease');
+const declared = policy.filter(n => n !== 'ledgerAppVersion').sort();
 assert.deepEqual(actual.signing, declared, 'every signing export must match the native policy exactly');
 // esbuild independently inventories the entry module's public exports, including re-exports.
 const {buildSync} = require('esbuild');

@@ -2,7 +2,7 @@
 // identity the transport proved, only with a matching grant, and only within the input budgets.
 const fs=require('node:fs'),vm=require('node:vm'),crypto=require('node:crypto'),assert=require('node:assert/strict');
 const ctx={console:{log(){},warn(){},error(){},info(){},debug(){}},__signet:{randomBytes:n=>Array.from(crypto.randomBytes(n)),setTimer(){},clearTimer(){},cancelFetch(){},storageGet(){return null},storageSet(){},storageDelete(){},octezConnectEvent(){},fetch(){}}};
-vm.createContext(ctx);vm.runInContext(fs.readFileSync(require('node:path').resolve(__dirname,'../../Signet/Resources/taquito-bridge.js'),'utf8'),ctx);const api=ctx.TaquitoBridge;
+vm.createContext(ctx);vm.runInContext(fs.readFileSync(require('node:path').resolve(__dirname,'../dist/taquito-bridge.js'),'utf8'),ctx);const api=ctx.TaquitoBridge;
 const S=api.sanitizeIncomingRequest,L=api.REQUEST_LIMITS;
 const peer={id:'peer-1',name:'objkt.com',publicKey:'aa'.repeat(32),relayServer:'relay.example',icon:'https://objkt.com/icon.png',appUrl:'https://objkt.com'};
 const me='sender-authentic',source='tz1VSUr8wwNhLAzempoch5d6hLRiTh8Cjcjb';

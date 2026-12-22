@@ -11,7 +11,7 @@ const ctx={console:{log(){},warn(){},error(){},info(){},debug(){}},__signet:{ran
   if(mode==='wrongHash')return ctx.__signet_fetchDone(id,200,'OK','{}',JSON.stringify('ooWRONG'),null);
   if(mode==='rejected')return ctx.__signet_fetchDone(id,500,'Internal Server Error','{}','[{"kind":"permanent","id":"proto.alpha.contract.counter_in_the_past"}]',null);
   ctx.__signet_fetchDone(id,200,'OK','{}',JSON.stringify(encodeOpHash(JSON.parse(body))),null);});
-}}};vm.createContext(ctx);vm.runInContext(fs.readFileSync(require('node:path').resolve(__dirname,'../../Signet/Resources/taquito-bridge.js'),'utf8'),ctx);const api=ctx.TaquitoBridge;
+}}};vm.createContext(ctx);vm.runInContext(fs.readFileSync(require('node:path').resolve(__dirname,'../dist/taquito-bridge.js'),'utf8'),ctx);const api=ctx.TaquitoBridge;
 
 // S14: approved limits are the only limits.
 assert.throws(()=>api.parseLimits('{"feeMutez":-1,"gasLimit":1,"storageLimit":0}'),/fee/);
