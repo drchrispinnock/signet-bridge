@@ -7,7 +7,7 @@ const ctx={console:{log(){},warn(){},error(){},info(){},debug(){}},__signet:{ran
  if(url.endsWith('/preapply/operations')){preapplies++;assert.deepEqual(data[0].contents,operation.contents);return mode==='empty'?[]:[{contents:operation.contents.map(c=>({...c,metadata:{operation_result:{status:mode==='failed'?'failed':'applied'}}}))}];}
  if(url.includes('/injection/operation')){injections++;assert.equal(data,expectedSigned);return encodeOpHash(data);}throw Error('Unexpected RPC/re-estimation '+url);
  }).then(data=>ctx.__signet_fetchDone(id,200,'OK','{}',JSON.stringify(data),null),e=>ctx.__signet_fetchDone(id,0,'','{}','',e.message));
-}}};vm.createContext(ctx);vm.runInContext(fs.readFileSync(require('node:path').resolve(__dirname, '../../Signet/Resources/taquito-bridge.js'),'utf8'),ctx);const api=ctx.TaquitoBridge;
+}}};vm.createContext(ctx);vm.runInContext(fs.readFileSync(require('node:path').resolve(__dirname, '../dist/taquito-bridge.js'),'utf8'),ctx);const api=ctx.TaquitoBridge;
 (async()=>{
 const secret=b58Encode(new Uint8Array(32).fill(7),PrefixV2.Ed25519Seed),signer=new InMemorySigner(secret),source=await signer.publicKeyHash(),publicKey=await signer.publicKey();const spec=JSON.stringify({kind:'secret',secretKey:secret,address:source});
 operation={branch:b58Encode(new Uint8Array(32),PrefixV2.BlockHash),protocol:'mock-protocol',contents:[{kind:'reveal',source,public_key:publicKey,fee:'999',gas_limit:'10000',storage_limit:'0',counter:'1'},{kind:'transaction',source,destination:'KT1UqzPQCEb6bVYKeab9EXjVcQsUGT8iLC2m',amount:'0',fee:'500',gas_limit:'1500',storage_limit:'0',counter:'2'}]};

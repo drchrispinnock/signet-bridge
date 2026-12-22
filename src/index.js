@@ -9,6 +9,7 @@ import "./polyfills.js";
 import { TezosToolkit } from "@tezos-x/octez.js";
 import { StatefulAccountSigner } from "@tezos-x/octez.js";
 import { validateAddress, ValidationResult } from "@tezos-x/octez.js-utils";
+import signingCallList from "./signing-calls.json";
 
 const toolkits = new Map();
 
@@ -21,8 +22,18 @@ function toolkit(rpcUrl) {
   return tk;
 }
 
+/** The bridge's version, which its git tags carry (v0.16.0). Hosts check it when they load. */
 export function version() {
-  return "0.15.0";
+  return "0.16.0";
+}
+
+/**
+ * The exports that sign, inject or hold a Ledger session. A host gives these no deadline and
+ * never cancels them; everything else is a read it may time out. Each host keeps its own copy of
+ * this list and its tests compare the two (`test/signing-exports.cjs` checks it against the code).
+ */
+export function signingCalls() {
+  return [...signingCallList];
 }
 
 /** Returns true if `address` is a well-formed implicit or contract address. */

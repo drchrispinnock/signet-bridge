@@ -1,7 +1,8 @@
 // Offline check of src/tzel.js against the TzEL cross-implementation vectors
 // (`specs/ocaml_vectors/protocol_v1.json` in trilitech/tzel). The vector file is not
 // redistributable, so it is read from a tzel checkout: `TZEL_VECTORS=<path>` or the sibling
-// clone at ../../tzel. Without one the test is skipped and says so.
+// clone of tzel beside this repository (or beside the repository it is a submodule of).
+// Without one the test is skipped and says so.
 //
 // Every section of `specs/ocaml_vectors/test_vector_spec.md` is recomputed from the inputs it
 // names and compared byte for byte. The three full auth roots (65536 WOTS+ leaves each) take a
@@ -20,7 +21,10 @@ async function load(file) {
   vm.createContext(context); vm.runInContext(result.outputFiles[0].text, context); return context.API;
 }
 
-const vectorsPath = process.env.TZEL_VECTORS || path.resolve(__dirname, '../../../tzel/specs/ocaml_vectors/protocol_v1.json');
+const vectorFile = 'tzel/specs/ocaml_vectors/protocol_v1.json';
+const vectorsPath = process.env.TZEL_VECTORS
+  || [path.resolve(__dirname, '../..', vectorFile), path.resolve(__dirname, '../../..', vectorFile)].find(p => fs.existsSync(p))
+  || path.resolve(__dirname, '../..', vectorFile);
 if (!fs.existsSync(vectorsPath)) {
   // Optional by default (the vectors are licensed and never copied here); a release gate
   // sets TZEL_VECTORS_REQUIRED=1 so a missing checkout fails loudly instead of passing quietly.

@@ -1,11 +1,16 @@
 {
-  "name": "signet-taquito-bridge",
+  "name": "signet-bridge",
   "private": true,
-  "version": "0.1.0",
-  "description": "Bundles Taquito into a single script that Signet loads in JavaScriptCore.",
+  "version": "0.16.0",
+  "description": "The JavaScript bridge Signet wallets embed: octez.js, Octez Connect, WalletConnect, Ledger, TzEL and the rest, bundled into one script for a host-provided runtime.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/drchrispinnock/signet-bridge.git"
+  },
   "scripts": {
-    "build": "esbuild src/index.js --bundle --format=iife --global-name=TaquitoBridge --platform=browser --target=safari17 --minify --outfile=../Signet/Resources/taquito-bridge.js",
-    "build:dev": "esbuild src/index.js --bundle --format=iife --global-name=TaquitoBridge --platform=browser --target=safari17 --sourcemap=inline --outfile=../Signet/Resources/taquito-bridge.js",
+    "build": "esbuild src/index.js --bundle --format=iife --global-name=TaquitoBridge --platform=browser --target=safari17 --minify --outfile=dist/taquito-bridge.js",
+    "build:dev": "esbuild src/index.js --bundle --format=iife --global-name=TaquitoBridge --platform=browser --target=safari17 --sourcemap=inline --outfile=dist/taquito-bridge.js",
     "test:dapp-prepared": "node test/dapp-prepared.cjs",
     "test:dapp-identity": "node test/dapp-identity.cjs",
     "test:dapp-disconnect": "node test/dapp-disconnect.cjs",
